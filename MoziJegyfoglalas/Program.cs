@@ -50,7 +50,7 @@ namespace MoziJegyfoglalas
                 Console.Clear();
                 HelyekKiirasa();
                 szam = SzamBekeres("Melyik széket szeretnéd lefoglalni: ");
-                if (szam > 0 || szam < 21) r = false;
+                if (szam > 0 && szam < 21) r = false;
                 else Console.WriteLine("A megadott szék nem létezik.");
             }
             return szam;
@@ -121,7 +121,21 @@ namespace MoziJegyfoglalas
         // 4. FELADAT – 25 pont
         private static void Statisztika()
         {
-            Console.WriteLine("TODO: foglalt/szabad helyek, bevétel és kihasználtság.");
+            double fogdb = 0;
+            int szabdb = 0;
+            int bevetel = 0;
+            for (int i = 0;i < Foglalt.Length;i++)
+            {
+                if (Foglalt[i])
+                {
+                    fogdb++;
+                    bevetel += HelyAra(i + 1);
+                }
+                else szabdb++;
+            }
+            double szazalek = fogdb / 20 * 100;
+            Console.WriteLine($"Foglalt helyke {fogdb} db, Szabad helyek {szabdb} db, Bevétel {bevetel} Ft, Kihasználtság {szazalek}%");
+            Console.ReadLine();
         }
 
         // 5. FELADAT – 15 pont
