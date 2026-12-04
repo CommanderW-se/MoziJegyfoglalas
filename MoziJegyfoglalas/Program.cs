@@ -41,6 +41,20 @@ namespace MoziJegyfoglalas
             }
         }
 
+        private static int HelyesSzam()
+        {
+            bool r = true;
+            int szam = 0;
+            while (r)
+            {
+                Console.Clear();
+                HelyekKiirasa();
+                szam = SzamBekeres("Melyik széket szeretnéd lefoglalni: ");
+                if (szam > 0 || szam < 21) r = false;
+                else Console.WriteLine("A megadott szék nem létezik.");
+            }
+            return szam;
+        }
         // KÉSZ: biztonságos egészszám-beolvasás.
         private static int SzamBekeres(string kerdes)
         {
@@ -80,28 +94,28 @@ namespace MoziJegyfoglalas
         // 2. FELADAT – 25 pont
         private static void Foglalas()
         {
-            int szam = 0;
+            int szam = HelyesSzam();
             bool r = true;
-            while (r)
-            {
-                Console.Clear();
-                HelyekKiirasa();
-                szam = SzamBekeres("Melyik széket szeretnéd lefoglalni: ");
-                if (szam > 0 || szam < 21) r = false;
-                else Console.WriteLine("A megadott szék nem létezik.");
-            }
             if (!Foglalt[szam-1])
             {
                 Foglalt[szam - 1] = true;
-                Console.WriteLine($"A lefoglalt hely ára {HelyAra(szam)}");
+                Console.WriteLine($"A lefoglalt hely {szam} ára {HelyAra(szam)}");
             }
+            else Console.WriteLine($"A {szam} számú hely le van foglalva.");
             Console.ReadLine();
         }
 
         // 3. FELADAT – 20 pont
         private static void Lemondas()
         {
-            Console.WriteLine("TODO: egy meglévő foglalás lemondása.");
+            int szam = HelyesSzam();
+            if (Foglalt[szam - 1])
+            {
+                Foglalt[szam - 1] = false;
+                Console.WriteLine($"A {szam} számú hely foglalása sikeresen visszamondva.");
+            }
+            else Console.WriteLine($"A {szam} számú hely nincs volt lefoglalvan.");
+            Console.ReadLine();
         }
 
         // 4. FELADAT – 25 pont
