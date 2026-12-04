@@ -30,7 +30,12 @@ namespace MoziJegyfoglalas
 
                 switch (valasztas)
                 {
-                    case 1: HelyekKiirasa(); break;
+                    case 1:
+                        {
+                            HelyekKiirasa();
+                            Console.ReadLine();
+                            break;
+                        }
                     case 2: Foglalas(); break;
                     case 3: Lemondas(); break;
                     case 4: Statisztika(); break;
@@ -88,7 +93,6 @@ namespace MoziJegyfoglalas
                 if (Foglalt[i]) f = "X";
                 Console.WriteLine($"{i+1, -10} {f, 4} {HelyAra(i+1), 10}");
             }
-            Console.ReadLine();
         }
 
         // 2. FELADAT – 25 pont
