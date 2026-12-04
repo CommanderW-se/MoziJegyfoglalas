@@ -15,6 +15,7 @@ namespace MoziJegyfoglalas
 
             while (true)
             {
+                Console.Clear();
                 Console.WriteLine();
                 Console.WriteLine("========== MOZI – HELYFOGLALÁS ==========");
                 Console.WriteLine("1. Helyek megjelenítése");
@@ -71,15 +72,30 @@ namespace MoziJegyfoglalas
             {
                 string f = "O";
                 if (Foglalt[i]) f = "X";
-                Console.WriteLine($"{i, -10} {f, 4} {HelyAra(i), 10}");
+                Console.WriteLine($"{i, -10} {f, 4} {HelyAra(i+1), 10}");
             }
-            Console.WriteLine("TODO: mind a 20 hely száma, O/X állapota és jegyára.");
+            Console.ReadLine();
         }
 
         // 2. FELADAT – 25 pont
         private static void Foglalas()
         {
-            Console.WriteLine("TODO: helyszám bekérése, ellenőrzése, foglalás.");
+            int szam = 0;
+            bool r = true;
+            while (r)
+            {
+                Console.Clear();
+                HelyekKiirasa();
+                szam = SzamBekeres("Melyik széket szeretnéd lefoglalni: ");
+                if (szam > 0 || szam < 21) r = false;
+                else Console.WriteLine("A megadott szék nem létezik.");
+            }
+            if (!Foglalt[szam-1])
+            {
+                Foglalt[szam - 1] = true;
+                Console.WriteLine($"A lefoglalt hely ára {HelyAra(szam)}");
+            }
+            Console.ReadLine();
         }
 
         // 3. FELADAT – 20 pont
