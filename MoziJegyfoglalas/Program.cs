@@ -86,7 +86,7 @@ namespace MoziJegyfoglalas
             {
                 string f = "O";
                 if (Foglalt[i]) f = "X";
-                Console.WriteLine($"{i, -10} {f, 4} {HelyAra(i+1), 10}");
+                Console.WriteLine($"{i+1, -10} {f, 4} {HelyAra(i+1), 10}");
             }
             Console.ReadLine();
         }
@@ -141,7 +141,17 @@ namespace MoziJegyfoglalas
         // 5. FELADAT – 15 pont
         private static void ElsoSzabadHely()
         {
-            Console.WriteLine("TODO: a legkisebb számú szabad hely megkeresése.");
+            for(int i = 0; i < Foglalt.Length; i++)
+            {
+                if (!Foglalt[i])
+                {
+                    Console.WriteLine($"Aze leső azabad hely: {i+1}");
+                    Console.ReadLine();
+                    return;
+                }
+            }
+            Console.WriteLine("Nincs szabad hely.");
+            Console.ReadLine();
         }
     }
 }
