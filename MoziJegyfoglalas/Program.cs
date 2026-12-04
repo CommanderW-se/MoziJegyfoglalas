@@ -69,7 +69,9 @@ namespace MoziJegyfoglalas
         {
             for (int i = 0; i < Foglalt.Length; i++)
             {
-
+                string f = "O";
+                if (Foglalt[i]) f = "X";
+                Console.WriteLine($"{i, -10} {f, 4} {HelyAra(i), 10}");
             }
             Console.WriteLine("TODO: mind a 20 hely száma, O/X állapota és jegyára.");
         }
