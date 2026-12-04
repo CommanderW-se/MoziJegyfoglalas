@@ -93,6 +93,7 @@ namespace MoziJegyfoglalas
                 if (Foglalt[i]) f = "X";
                 Console.WriteLine($"{i+1, -10} {f, 4} {HelyAra(i+1), 10}");
             }
+            Console.WriteLine();
         }
 
         // 2. FELADAT – 25 pont
